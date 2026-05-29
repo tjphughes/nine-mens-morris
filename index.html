@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nine Men's Morris</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <main class="stage">
+      <section id="screen-home" class="screen screen--active" aria-label="Home">
+        <div class="panel panel--hero">
+          <h1 class="hero-title">Nine Men's Morris</h1>
+          <p class="hero-sub">Turn-based mill game on the classic board.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn--primary" id="btn-make-profile">Make a profile</button>
+            <button type="button" class="btn btn--primary" id="btn-play-game">Play game</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-profiles" class="screen" aria-label="Make profiles">
+        <div class="panel">
+          <h2 class="panel-title">Make a profile</h2>
+          <p class="panel-hint">
+            A <strong>Guest</strong> profile is added automatically for quick games. Create at least one named profile so you can choose Guest and someone else to play. Win rates appear as wins played (e.g. 4/10 wins); Guest has no win rate.
+          </p>
+          <form id="form-add-profile" class="profile-form">
+            <label class="sr-only" for="profile-name-input">Profile name</label>
+            <input
+              type="text"
+              id="profile-name-input"
+              class="input"
+              maxlength="24"
+              placeholder="Profile name"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn--primary">Add profile</button>
+          </form>
+          <p id="profile-form-error" class="form-error" role="alert"></p>
+          <h3 class="list-heading">Saved profiles</h3>
+          <ul id="profile-list" class="profile-list"></ul>
+          <button type="button" class="btn btn--ghost" id="btn-profiles-back">Back to home</button>
+        </div>
+      </section>
+
+      <section id="screen-play" class="screen" aria-label="Play game">
+        <div class="panel" id="play-panel-pick" hidden>
+          <h2 class="panel-title">Play game</h2>
+          <p class="panel-hint">Choose two profiles for this match (light stones move first).</p>
+          <div class="pick-grid">
+            <label class="pick-label">
+              Light stones
+              <select id="pick-player-0" class="select"></select>
+            </label>
+            <label class="pick-label">
+              Dark stones
+              <select id="pick-player-1" class="select"></select>
+            </label>
+          </div>
+          <p id="pick-error" class="form-error" role="alert"></p>
+          <div class="panel-actions">
+            <button type="button" class="btn btn--primary" id="btn-start-match">Start match</button>
+            <button type="button" class="btn btn--ghost" id="btn-play-back">Back to home</button>
+          </div>
+        </div>
+        <div class="panel panel--notice" id="play-panel-need" hidden>
+          <h2 class="panel-title">Play game</h2>
+          <p class="notice-text">You need at least 2 profiles to play.</p>
+          <button type="button" class="btn btn--primary" id="btn-need-go-profiles">Make a profile</button>
+          <button type="button" class="btn btn--ghost" id="btn-need-back">Back to home</button>
+        </div>
+      </section>
+
+      <section id="screen-game" class="screen" aria-label="Game">
+        <div class="game-header">
+          <h2 class="game-title">Nine Men's Morris</h2>
+          <button type="button" class="btn btn--ghost btn--small" id="btn-quit-game">Home</button>
+        </div>
+        <p class="tagline tagline--game">
+          Place nine stones each, then slide along lines. Three in a row (a mill) lets you capture a stone.
+          With three left, you may jump to any empty point.
+        </p>
+        <div id="board-wrap" class="board-wrap">
+          <canvas id="game" width="800" height="640" aria-label="Nine Men's Morris board"></canvas>
+          <div class="hud" aria-live="polite">
+            <div class="hud-row">
+              <span id="status" class="status">Loading…</span>
+              <button type="button" class="btn btn-new-game">New game</button>
+            </div>
+            <div class="legend">
+              <span class="pill pill--a"><span class="dot"></span> <span id="pill-name-a">—</span> — <span id="count-a">9</span></span>
+              <span class="pill pill--b"><span class="dot"></span> <span id="pill-name-b">—</span> — <span id="count-b">9</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
